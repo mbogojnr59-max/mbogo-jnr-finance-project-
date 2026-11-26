@@ -1,0 +1,6 @@
+{
+  "name": "Mbogo Jnr",
+  "description": "Distraction-free economics and finance code streaming studio with humanized pacing, real-time market data visualizations, and server-side AI tooling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

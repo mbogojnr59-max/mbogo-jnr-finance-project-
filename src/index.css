@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --studio-bg: #0b1120;
+    --studio-surface: #111827;
+    --studio-surface-elevated: #182235;
+    --studio-border: #1e293b;
+    --studio-text: #e2e8f0;
+    --studio-muted: #94a3b8;
+    --studio-accent: #10b981;
+    --studio-accent-secondary: #f59e0b;
+    --studio-gutter: #080d1a;
+    --studio-active-line: rgba(16, 185, 129, 0.08);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--studio-bg);
+    color: var(--studio-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+  font-variant-ligatures: contextual;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes stream-bar-pulse {
+  0%, 100% {
+    opacity: 0.82;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.22);
+  }
+}
+
+@keyframes stream-bar-tip-pulse {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.35);
+  }
+}
+
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0.15;
+  }
+}
+
+@keyframes caret-thinking {
+  0%, 100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scaleY(0.84);
+  }
+}
+
+.animate-stream-bar {
+  animation: stream-bar-pulse 1s ease-in-out infinite;
+}
+
+.animate-stream-bar-tip {
+  animation: stream-bar-tip-pulse 1s ease-in-out infinite;
+}
+
+.animate-caret-blink {
+  animation: caret-blink 1.06s steps(1, end) infinite;
+}
+
+.animate-caret-thinking {
+  animation: caret-thinking 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-stream-bar,
+  .animate-stream-bar-tip,
+  .animate-caret-blink,
+  .animate-caret-thinking {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for code viewport and modal */
+.studio-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 5px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.38);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
